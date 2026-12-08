@@ -1,0 +1,52 @@
+{
+  "remote": "https://github.com/cursor/plugins",
+  "components": {
+    "pstack": {
+      "upstreamPath": "pstack",
+      "localPath": "pack",
+      "sha": "bcb1b6a7e2ff21ce0adcc5810bf5fbfb5879805a",
+      "exclude": [
+        ".cursor-plugin/",
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "assets/",
+        "automations/",
+        "docs/",
+        "plugin.json",
+        "skills/make-bot-ui/"
+      ]
+    },
+    "cursor-team-kit": {
+      "upstreamPath": "cursor-team-kit/skills",
+      "localPath": "pack/skills",
+      "sha": "bcb1b6a7e2ff21ce0adcc5810bf5fbfb5879805a",
+      "exclude": [
+        "check-compiler-errors/",
+        "control-cli/",
+        "control-ui/",
+        "loop-on-ci/",
+        "new-branch-and-pr/",
+        "pr-review-canvas/",
+        "review-and-ship/",
+        "run-smoke-tests/",
+        "thermo-nuclear-code-quality-review/",
+        "verify-this/",
+        "weekly-review/",
+        "workflow-from-chats/"
+      ]
+    },
+    "thermos": {
+      "upstreamPath": "thermos",
+      "localPath": "pack",
+      "sha": "bcb1b6a7e2ff21ce0adcc5810bf5fbfb5879805a",
+      "exclude": [
+        ".cursor-plugin/",
+        "CHANGELOG.md",
+        "LICENSE",
+        "README.md",
+        "assets/"
+      ]
+    }
+  }
+}

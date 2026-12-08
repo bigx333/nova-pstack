@@ -1,0 +1,16 @@
+{
+  "pstack": {
+    "pack/skills/setup-pstack/SKILL.md": {
+      "kind": "port-feature",
+      "why": "Uses Glitched Nova's provider_capabilities, pstack_status, clarify_questions, and nova-sheet.mjs validator to write ${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/models.md instead of Cursor's .mdc rule.",
+      "since": "0.1.0",
+      "upstream": "not-proposed"
+    },
+    "pack/skills/poteto-mode/worker.md": {
+      "kind": "port-feature",
+      "why": "Sets the Glitched Nova worker kickoff pointer to ${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/skills/poteto-mode/worker.md, enforces the leaf rule for subagent_create children, and names clarify_questions and message_agent.",
+      "since": "0.1.0",
+      "upstream": "not-proposed"
+    }
+  }
+}

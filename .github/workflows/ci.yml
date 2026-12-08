@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Validate pack and unit tests
+        run: bun tools/validate.mjs
+      - name: Verify upstream sync reproducibility
+        run: bun tools/sync.mjs --check
+      - name: Verify release packaging
+        run: bun tools/build-release.mjs

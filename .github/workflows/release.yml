@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Verify version and tag
+        id: ver
+        run: |
+          VERSION=$(cat VERSION | tr -d '\n')
+          TAG="v${VERSION}"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "${TAG}" ]; then
+            echo "FAIL: tag ${GITHUB_REF_NAME} does not match VERSION (${TAG})" >&2
+            exit 1
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Validate pack
+        run: bun tools/validate.mjs
+
+      - name: Build release artifacts
+        run: bun tools/build-release.mjs --repo "${{ github.repository }}"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.ver.outputs.tag }}"
+          VER="${{ steps.ver.outputs.version }}"
+          gh release create "$TAG" \
+            "dist/nova-pstack-v${VER}.tar.gz" \
+            "dist/manifest.json" \
+            "dist/checksums.txt" \
+            --title "nova-pstack ${TAG}" \
+            --notes "Compiled Glitched Nova pstack bundle \`${TAG}\`. Verified with \`bun tools/validate.mjs\`."

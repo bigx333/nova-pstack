@@ -1,0 +1,18 @@
+{
+  "name": "nova-pstack",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Compiled pstack skill pack and upstream sync compiler for Glitched Nova.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "sync": "bun tools/sync.mjs",
+    "generate": "bun tools/derive-nova.mjs",
+    "validate": "bun tools/validate.mjs",
+    "build-release": "bun tools/build-release.mjs",
+    "test": "bun tools/validate.mjs"
+  }
+}

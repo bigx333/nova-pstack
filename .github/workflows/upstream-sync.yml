@@ -1,0 +1,74 @@
+name: Upstream Sync
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Check upstream cursor/plugins for tracked subtree changes
+        id: check
+        run: |
+          PINNED=$(bun -e 'const u = JSON.parse(await Bun.file("tools/upstream.json").text()); console.log(u.components.pstack.sha)')
+          git clone --filter=blob:none --branch main https://github.com/cursor/plugins /tmp/cursor-plugins
+          HEAD_SHA=$(git -C /tmp/cursor-plugins rev-parse HEAD)
+          TOUCHED=$(git -C /tmp/cursor-plugins rev-list -n 1 "$PINNED..$HEAD_SHA" -- pstack cursor-team-kit/skills thermos || true)
+          echo "pinned=$PINNED" >> "$GITHUB_OUTPUT"
+          echo "head=$HEAD_SHA" >> "$GITHUB_OUTPUT"
+          if [ -n "$TOUCHED" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "short=${HEAD_SHA:0:10}" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run 3-way sync, bump patch version, and validate
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          bun tools/sync.mjs --clone /tmp/cursor-plugins "${{ steps.check.outputs.head }}"
+          bun -e '
+            const fs = await import("node:fs");
+            const cur = fs.readFileSync("VERSION", "utf8").trim();
+            const [maj, min, pat] = cur.split(".").map(Number);
+            const next = `${maj}.${min}.${pat + 1}`;
+            fs.writeFileSync("VERSION", next + "\n");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            pkg.version = next;
+            fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
+            console.log(`bumped version: ${cur} -> ${next}`);
+          '
+          bun tools/validate.mjs
+
+      - name: Open sync pull request
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          SHORT="${{ steps.check.outputs.short }}"
+          BRANCH="chore/upstream-sync-${SHORT}"
+          NEXT_VER=$(cat VERSION | tr -d '\n')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add VERSION package.json tools/upstream.json pack/
+          if git diff --cached --quiet; then
+            echo "No effective changes after sync."
+            exit 0
+          fi
+          git commit -m "chore(sync): sync upstream cursor/plugins to ${SHORT} (v${NEXT_VER})"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "chore(sync): sync upstream cursor/plugins to ${SHORT} (v${NEXT_VER})" \
+            --body "Automated upstream sync from \`cursor/plugins\` \`${{ steps.check.outputs.pinned }}\` to \`${{ steps.check.outputs.head }}\`.\n\n- Ran \`bun tools/sync.mjs\`\n- Bumped version to \`v${NEXT_VER}\`\n- Passed \`bun tools/validate.mjs\`"

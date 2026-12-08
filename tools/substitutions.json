@@ -1,0 +1,871 @@
+{
+  "substitutions": [
+    {
+      "pattern": "and mention once that a Custom Mode keeps it on.",
+      "replacement": "and mention once that Glitched Nova's SessionStart preamble keeps it active for new threads (and starting a task with `/poteto-mode` attaches it directly).",
+      "rationale": "Custom Modes are Cursor UI; Nova injects pack/session-start.md via Engine.formatSystemPrompt",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "pattern": "`https://github.com/cursor/plugins/blob/main/pstack/` followed by its path",
+      "replacement": "`https://github.com/bigx333/nova-pstack/blob/main/pack/` followed by its path",
+      "rationale": "Public copy of nova-pstack files",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "pattern": "- No `~/.cursor/rules/pstack-models.mdc` means `/setup-pstack` hasn't run for this user",
+      "replacement": "- No configured role lines in `${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/models.md` (see `pstack_status` and `/setup-pstack`) means `/setup-pstack` hasn't run for this user",
+      "rationale": "Nova model sheet replaces Cursor .mdc rule",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "pattern": "When the model rule is missing and it matters",
+      "replacement": "When the model sheet is missing and it matters",
+      "rationale": "Nova uses models.md, not a Cursor rule",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "pattern": "1. Install with `/add-plugin pstack` in chat, or from Customize in the sidebar.",
+      "replacement": "1. Enable and install pstack in Glitched Nova Settings (or via `pstack_status`), which fetches the latest release bundle from `bigx333/nova-pstack`.",
+      "rationale": "Nova manages pstack installation directly",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "pattern": "maps a model to each role, and writes a rule. The rule applies to new chats.",
+      "replacement": "maps a Glitched Nova provider, model, and effort level to each role, and writes `${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/models.md`. The sheet applies to new threads.",
+      "rationale": "Nova model sheet replaces Cursor rule",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "pattern": "[README](../../README.md)",
+      "replacement": "[README](https://github.com/bigx333/nova-pstack/blob/main/README.md)",
+      "rationale": "Bundle does not carry upstream README",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "regex": "\\]\\(\\.\\./\\.\\./docs/guide/",
+      "replacement": "](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/",
+      "rationale": "Bundle excludes upstream docs/guide; link upstream public guide",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "pattern": "which saves tokens when the chat runs on Auto or a cheaper model.",
+      "replacement": "which saves tokens when the thread runs on a cheaper model.",
+      "rationale": "Auto is Cursor's router",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "pattern": "pstack is built for Cursor, and it also installs in Claude Code with `/plugin marketplace add cursor/plugins`, then `/plugin install pstack@cursor-plugins`. There, each command takes a `pstack:` prefix, such as `/pstack:poteto-mode`. The [Claude Code adapter](../../docs/harness/claude-code.md) maps the Cursor names, and a step that needs a Cursor-only feature, such as Bugbot or Automations, is skipped with a one-line note.\n\nOther tools can read the skills, because they use the Agent Skills format. But most workflow skills, including `/poteto-mode`, `/how`, and `/teach`, spawn Cursor subagents, some with per-role models, and Custom Modes and `/loop` are Cursor features, so those parts may not work there.",
+      "replacement": "`nova-pstack` is pstack compiled for Glitched Nova. Nova stages its skills automatically through the managed skill overlay and injects `session-start.md` plus `${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/models.md` at session start.\n\nIts workflow skills, including `/poteto-mode`, `/how`, and `/teach`, dispatch subagents through Nova's `subagent_create` tool with per-role `provider_id`, `model_id`, and `effort`, and use Nova's MCP tools (`provider_capabilities`, `clarify_questions`, `request_credentials`, `nova-browser`, `html_render`, `pr_*`, `automation_create`).",
+      "rationale": "Describe Glitched Nova runtime instead of Cursor/Claude Code adapter",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "pattern": "- Enter on `/poteto-mode` attaches the skill to one message. It fades as the chat moves on.\n- Option+Enter on Mac or Alt+Enter on Windows, or Use as Mode from the skill entry, makes it a Custom Mode. It stays in context every turn until the user exits the mode, and it stays out of casual turns.\n- Cursor's docs list Custom Modes in the Agents Window and the CLI. Elsewhere, start each new task with `/poteto-mode`.",
+      "replacement": "- Invoking `/poteto-mode` attaches the skill directly to the current task.\n- While `session hook: on` (the default in `${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/models.md`), Glitched Nova injects `session-start.md` into new threads so non-trivial tasks route through `/poteto-mode` automatically.\n- Add `session hook: off` to `${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/models.md` to invoke `/poteto-mode` manually only.",
+      "rationale": "Nova SessionStart preamble replaces Custom Modes",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "pattern": "Link [Cursor's skills docs](https://cursor.com/docs/skills) when this comes up. ",
+      "replacement": "",
+      "rationale": "Cursor docs do not apply in Nova",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "pattern": "To get the same style from a subagent of your own, spawn it with `subagent_type: \"poteto-agent\"`.",
+      "replacement": "To get the same style from a subagent of your own, open its `subagent_create` prompt the way poteto-mode's Subagents section briefs a `poteto-agent`.",
+      "rationale": "Nova personas are passed by prompt file pointer",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "pattern": "| Run parallel checks over slices, or race workers, as cloud agents |",
+      "replacement": "| Run parallel checks over slices, or race workers, as parallel subagents |",
+      "rationale": "Nova runs parallel subagents via subagent_create",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "pattern": "| Build a page whose buttons wake a Grok Bot over a webhook | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |\n",
+      "replacement": "",
+      "rationale": "make-bot-ui is excluded from nova-pstack",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "pattern": "- `/deslop`, `control-cli`, and `control-ui` ship in the `cursor-team-kit` plugin.\n- `/loop` and `/create-skill` are Cursor built-ins.\n",
+      "replacement": "- `/deslop`, `/fix-ci`, `/fix-merge-conflicts`, `/get-pr-comments`, `/make-pr-easy-to-review`, and `/what-did-i-get-done` ship inside `nova-pstack`. Browser UI verification uses `nova-browser` (`browser_tabs`, `browser_navigate`, `browser_snapshot`, `browser_screenshot`, `browser_click`, `browser_type`, `browser_select`, `browser_scroll`, `browser_wait_for`) or a project `verify-*` skill (such as `verify-nova`).\n- Recurring runs use `automation_create` or `wait`, and skill authoring follows the Agent Skills format.\n",
+      "rationale": "List Nova bundled skills and tools instead of Cursor built-ins",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "pattern": "Without `/poteto-mode`, a phrase such as \"babysit this pr\" can start Cursor's own skill for the same job instead. ",
+      "replacement": "",
+      "rationale": "No competing built-in babysit skill in Nova",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "pattern": "Cursor's Plan Mode works alongside it.",
+      "replacement": "Nova's plan permission mode (`permission_mode: \"plan\"`) works alongside it.",
+      "rationale": "Nova plan mode",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "pattern": "| It was started with Enter. Start it as a Custom Mode, or start each task with `/poteto-mode`. |",
+      "replacement": "| It was attached to one message. Keep `session hook: on` in `${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/models.md` or start each task with `/poteto-mode`. |",
+      "rationale": "Nova SessionStart preamble",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "pattern": "| The rule from `/setup-pstack` applies to new chats. Start one. |",
+      "replacement": "| The model sheet from `/setup-pstack` applies to new threads. Start a new thread. |",
+      "rationale": "Nova model sheet",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "pattern": "| Give each agent its own worktree, or run them as cloud agents, which each get their own machine. |",
+      "replacement": "| Give each writing agent its own worktree (`worktree: \"worktree\"` on `subagent_create`). |",
+      "rationale": "Nova worktree isolation",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "pattern": "| `/loop` needs a check that can pass or fail, not a duration.",
+      "replacement": "| A recurring automation or wait loop needs a check that can pass or fail, not a duration.",
+      "rationale": "Nova automations and waits",
+      "files": "^skills/poteto-help/SKILL\\.md$"
+    },
+    {
+      "files": "^skills/ketchup/SKILL\\.md$",
+      "pattern": "a chart or diagram from `/visualize`",
+      "replacement": "a chart or diagram rendered with Nova's `html_render`",
+      "rationale": "Nova renders HTML visuals inline with html_render"
+    },
+    {
+      "files": "^skills/ketchup/SKILL\\.md$",
+      "pattern": "a `/visualize` chart for numbers",
+      "replacement": "an `html_render` chart for numbers",
+      "rationale": "Nova renders HTML visuals inline with html_render"
+    },
+    {
+      "files": "^skills/ketchup/SKILL\\.md$",
+      "pattern": "Check the current state of each PR, CI run, or agent this chat touched.",
+      "replacement": "Check the current state of each PR, CI run, or subagent this thread touched using `subagent_list`, `thread_get`, `pr_list`, `pr_overview`, and `pr_checks`.",
+      "rationale": "Nova inspection tools for ketchup"
+    },
+    {
+      "files": "^skills/ketchup-video/SKILL\\.md$",
+      "pattern": "The reply is ketchup's opening sentence, the embedded video, one line naming any work left that you can do yourself, and the action items.",
+      "replacement": "The reply is ketchup's opening sentence, the embedded video, one line naming any work left that you can do yourself, and the action items. Link or embed the video by its absolute file path.",
+      "rationale": "Clarify video path embedding in Nova"
+    },
+    {
+      "pattern": "- Starting any agent, whether a Task subagent or a Project worker →",
+      "files": "^skills/poteto-mode/SKILL\\.md$",
+      "replacement": "- Starting any agent with `subagent_create` →",
+      "rationale": "Nova dispatches subagents with subagent_create"
+    },
+    {
+      "pattern": "`Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder.",
+      "files": "^skills/poteto-mode/SKILL\\.md$",
+      "replacement": "`Read ${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/skills/poteto-mode/worker.md before anything else.` (using `packDir` from `pstack_status` when resolved).",
+      "rationale": "Nova worker kickoff first line without dangling <path> placeholder"
+    },
+    {
+      "pattern": "open its steps at `playbooks/<title>.md`, with the title in kebab case.",
+      "files": "^skills/poteto-mode/SKILL\\.md$",
+      "replacement": "open its steps at `playbooks/<title>.md` from this file (`${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/skills/poteto-mode/playbooks/<title>.md`), with the title in kebab case.",
+      "rationale": "Explicit path for playbook reads on all providers"
+    },
+    {
+      "pattern": "- Shipping UI / IDE / CLI → `control-ui` or `control-cli` from `cursor-team-kit`.",
+      "replacement": "- Shipping UI / IDE / CLI → the matching verification skill (such as a project `verify-*` skill like `verify-nova`, or `/create-verification-skill` to generate one). For web UIs without a custom verify skill, drive the app with `nova-browser` (`browser_tabs`, `browser_navigate`, `browser_snapshot`, `browser_screenshot`, `browser_click`, `browser_type`, `browser_select`, `browser_scroll`, `browser_wait_for`). For CLIs and TUIs, run their real commands and capture the output.",
+      "rationale": "Nova browser and verification tools",
+      "files": "^skills/poteto-mode/SKILL\\.md$"
+    },
+    {
+      "pattern": "the **Babysit** playbook, not Cursor's built-in babysit skill.",
+      "files": "^skills/poteto-mode/SKILL\\.md$",
+      "replacement": "the **Babysit** playbook.",
+      "rationale": "No competing Cursor built-in babysit skill"
+    },
+    {
+      "pattern": "**Always pause** for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages.",
+      "files": "^skills/poteto-mode/SKILL\\.md$",
+      "replacement": "**Always pause** for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages. Use `clarify_questions` for decisions that need the user, and `request_credentials` (never plain chat) whenever a task needs a secret, token, or password.",
+      "rationale": "Route user decisions to clarify_questions and secrets to request_credentials in Nova"
+    },
+    {
+      "pattern": "**Use `subagent_type: \"poteto-agent\"` for any subagent you spawn directly inside a playbook step.**",
+      "files": "^skills/poteto-mode/SKILL\\.md$",
+      "replacement": "**Brief any subagent you spawn directly inside a playbook step as a `poteto-agent`.**",
+      "rationale": "Nova personas are passed by prompt pointer"
+    },
+    {
+      "pattern": "set their own `subagent_type`. Respect it.",
+      "files": "^skills/poteto-mode/SKILL\\.md$",
+      "replacement": "set their own persona prompt. Respect it.",
+      "rationale": "Routed skills set persona prompts, not subagent_type"
+    },
+    {
+      "pattern": "**Defaults for every `Task` call.** `run_in_background: true`, agent mode (readonly strips MCP), file pointers not inlined context, and an explicit model per role, Project workers included.",
+      "files": "^skills/poteto-mode/SKILL\\.md$",
+      "replacement": "**Defaults for every `subagent_create` call.** Always pass `title`, `prompt`, and the role's `provider_id`, `model_id`, and `effort` from the model sheet (plus `worktree: \"worktree\"` for isolated writers). Keep full tool access (for read-only children, state \"inspect only, change no file\" in `prompt`), pass file pointers rather than inlining large files, and let Nova's `CaptainReactor` wake this parent thread automatically when the child finishes.",
+      "rationale": "Nova subagent_create defaults and CaptainReactor completion wake"
+    },
+    {
+      "pattern": "so omit `model` and spawn `generalPurpose`, because `poteto-agent` defaults to Opus 5.5.",
+      "files": "^skills/poteto-mode/SKILL\\.md$",
+      "replacement": "so omit `provider_id`, `model_id`, and `effort`.",
+      "rationale": "inherit-parent omits provider/model/effort on subagent_create"
+    },
+    {
+      "pattern": "so omit `model` and spawn `generalPurpose`",
+      "replacement": "so omit `provider_id`, `model_id`, and `effort`",
+      "rationale": "inherit-parent omits provider/model/effort on subagent_create"
+    },
+    {
+      "regex": "- Code, prose, and judgment: `(?:claude|gpt|grok|gemini|composer)-[^`]+`\\.",
+      "files": "^skills/poteto-mode/SKILL\\.md$",
+      "replacement": "- Code, prose, and judgment: each role's entry in [Models](#models).",
+      "rationale": "Point to stamped Nova Models section"
+    },
+    {
+      "regex": "- Trivial mechanical edits: `(?:claude|gpt|grok|gemini|composer)-[^`]+`\\.",
+      "files": "^skills/poteto-mode/SKILL\\.md$",
+      "replacement": "- Trivial mechanical edits: the `swarm workers` entry in the **swarm** skill's Models section.",
+      "rationale": "Point to stamped swarm Models section"
+    },
+    {
+      "regex": "- Diverse review and design panels: one runner each on `(?:claude|gpt|grok|gemini|composer)-[^`]+`(?:(?:,| and|, and) `(?:claude|gpt|grok|gemini|composer)-[^`]+`)+\\.",
+      "files": "^skills/poteto-mode/SKILL\\.md$",
+      "replacement": "- Diverse review and design panels: one runner each on the panel entries in the **arena** skill's Models section.",
+      "rationale": "Point to stamped arena Models section"
+    },
+    {
+      "pattern": "and set the level the job needs.",
+      "files": "^skills/poteto-mode/SKILL\\.md$",
+      "replacement": "and set the `effort` level the job needs (within the provider's `capabilities.effortLevels` from `provider_capabilities`).",
+      "rationale": "Nova uses uniform effort=<level> parameter"
+    },
+    {
+      "pattern": "Opus 5.5 always runs its `-fast` slug.",
+      "files": "^skills/poteto-mode/SKILL\\.md$",
+      "replacement": "Opus 5.5 runs with its standard model ID (`claude/claude-opus-5-5`) and explicit `effort`.",
+      "rationale": "Nova does not use Cursor -fast slugs"
+    },
+    {
+      "regex": "Verification always runs on the `swarm workers` model, `(?:claude|gpt|grok|gemini|composer)-[^`]+` by default\\.",
+      "files": "^skills/poteto-mode/SKILL\\.md$",
+      "replacement": "Verification always runs on the `swarm workers` entry (default in the **swarm** skill's Models section).",
+      "rationale": "Point to stamped swarm Models section"
+    },
+    {
+      "pattern": "A Gemini seat runs at `gemini-4-neon-xhigh` unless its line names another level.",
+      "files": "^skills/poteto-mode/SKILL\\.md$",
+      "replacement": "A Gemini seat runs at `effort=xhigh` unless its line names another level.",
+      "rationale": "Nova uses effort=xhigh instead of Cursor slug suffix"
+    },
+    {
+      "pattern": "If the Task tool rejects a slug, never pass it again. Fall back to the role's line or default, then the calling skill's fallback, then the closest valid slug of the same family, then omit `model`.",
+      "files": "^skills/poteto-mode/SKILL\\.md$",
+      "replacement": "If `subagent_create` rejects a provider/model/effort combination, never pass it again. Fall back to the role's line or default, then the calling skill's fallback, then another model of the same family from `provider_capabilities`, then omit `provider_id`/`model_id`/`effort`.",
+      "rationale": "Nova subagent_create fallback via provider_capabilities"
+    },
+    {
+      "pattern": "If the rule has no `# defaults: 3` line, an older setup wrote it.",
+      "replacement": "If the model sheet has no `# defaults: 3` line, an older setup wrote it.",
+      "rationale": "Nova model sheet replaces Cursor rule",
+      "files": "^skills/poteto-mode/SKILL\\.md$"
+    },
+    {
+      "pattern": "Resume an existing subagent only when",
+      "replacement": "Send a follow-up to an existing child with `message_agent` (`to: <child_thread_id>`) only when",
+      "rationale": "Nova follow-up messaging via message_agent",
+      "files": "^skills/poteto-mode/SKILL\\.md$"
+    },
+    {
+      "pattern": "its checkout, its uncommitted changes, or a process it still runs.",
+      "replacement": "its checkout, its uncommitted changes, or a process it still runs.\n\n**Dispatch on Glitched Nova.** Every subagent is a `subagent_create` call from the parent thread running the playbook. When you are a `subagent_create` child, you are a leaf: do the work yourself and start no subagent unless your prompt explicitly names one. Nova's `CaptainReactor` automatically wakes the parent thread when a `subagent_create` child finishes (`[Subagent completion notification]`), so end your turn after launching children instead of polling in a loop. Use `subagent_list` to inspect active children, `thread_get` / `thread_read_item` to read a child's transcript or output, and `subagent_stop` to stop a child before replacing it on overlapping files.\n\nA child gets only its `prompt`, never your parent conversation history, so pass absolute paths. `<packDir>` is `${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack` (or the exact `packDir` returned by `pstack_status`). Every child prompt opens with:\n`Read ${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/skills/poteto-mode/worker.md before anything else.`\nFor a persona (`poteto-agent`, `comment-sicko`, `thermo-nuclear-review-subagent`, `thermo-nuclear-code-quality-review-subagent`), the next line is:\n`Read ${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/agents/<name>.md in full and act as it says.`\nA `poteto-agent` prompt also passes `${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/skills/poteto-mode/SKILL.md`.\n\nA child without `worktree` shares your checkout (suitable for one writer while you write nothing, or read-only checks). Pass `worktree: \"worktree\"` (and `base_branch` when starting from a specific branch) whenever a writer runs alongside other writers or your own edits. Commit what a worktree child builds on first, because uncommitted edits stay in your checkout. Ask every worktree child to end its reply with `pwd`, `git branch --show-current`, and `git rev-parse HEAD`, then review and merge its commits back onto your branch. A required independent review stays `BLOCKED: independent review` if no second model family is available in `provider_capabilities`.\n\nEnd every reply that ran a playbook with a dispatch ledger: one line per delegated step, naming the role and the `provider_id/model_id effort=<level>` it ran on, or `in-thread: <reason>`.",
+      "rationale": "Insert Glitched Nova subagent dispatch and CaptainReactor auto-wake rules",
+      "files": "^skills/poteto-mode/SKILL\\.md$"
+    },
+    {
+      "regex": "\\nmodel: (?:claude|gpt|grok|gemini|composer)-[^\\n]+",
+      "files": "^agents/poteto-agent\\.md$",
+      "replacement": "",
+      "rationale": "Remove Cursor model slug; Nova passes provider_id/model_id/effort via subagent_create"
+    },
+    {
+      "pattern": "Substituting `generalPurpose` skips that read and drifts.",
+      "replacement": "A prompt without that read drifts.",
+      "rationale": "No generalPurpose agent type in Nova",
+      "files": "^agents/poteto-agent\\.md$"
+    },
+    {
+      "pattern": "With no path, before any other work, search `~/.cursor/plugins/` for a file whose path ends in `skills/poteto-mode/SKILL.md`. If more than one file matches, use the copy whose `.cursor-plugin/plugin.json` has the highest `version`.",
+      "replacement": "With no path, before any other work, call `pstack_status` (or read `${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/skills/poteto-mode/SKILL.md`).",
+      "rationale": "Nova managed pack path for poteto-agent",
+      "files": "^agents/poteto-agent\\.md$"
+    },
+    {
+      "pattern": "Invoked via Task after a parent gathers diff and file contents.",
+      "replacement": "Dispatched via `subagent_create` after a parent gathers diff and file contents.",
+      "rationale": "Nova subagent dispatch"
+    },
+    {
+      "pattern": "You are a **Task subagent**.",
+      "replacement": "You are a **`subagent_create` child**.",
+      "rationale": "Nova subagent dispatch"
+    },
+    {
+      "pattern": "(shipped in the Thermos plugin)",
+      "replacement": "(shipped in `nova-pstack`)",
+      "rationale": "Thermos ships inside nova-pstack"
+    },
+    {
+      "pattern": "skill in the Thermos plugin.",
+      "replacement": "skill in `nova-pstack`.",
+      "rationale": "Thermos ships inside nova-pstack"
+    },
+    {
+      "pattern": "Typical flow: in **one** message, run two `Task` calls in parallel — `subagent_type: \"shell\"` and `subagent_type: \"explore\"` — to collect `git diff <base>...HEAD` output and full contents of changed files (default base `main`).",
+      "replacement": "Typical flow: run `git diff <base>...HEAD` (default base `main`) and read the full contents of the changed files yourself.",
+      "rationale": "Parent collects diff and changed files directly"
+    },
+    {
+      "pattern": "Then invoke this agent with `subagent_type: \"thermo-nuclear-review-subagent\"` and a user prompt containing",
+      "replacement": "Then dispatch this agent via `subagent_create` with a prompt opening with `Read ${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/skills/poteto-mode/worker.md before anything else.` followed by `Read ${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/agents/thermo-nuclear-review-subagent.md in full and act as it says.` and containing",
+      "rationale": "Nova persona dispatch for thermo-nuclear-review-subagent"
+    },
+    {
+      "pattern": "Then invoke this agent with `subagent_type: \"thermo-nuclear-code-quality-review-subagent\"` and a user prompt containing",
+      "replacement": "Then dispatch this agent via `subagent_create` with a prompt opening with `Read ${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/skills/poteto-mode/worker.md before anything else.` followed by `Read ${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/agents/thermo-nuclear-code-quality-review-subagent.md in full and act as it says.` and containing",
+      "rationale": "Nova persona dispatch for thermo-nuclear-code-quality-review-subagent"
+    },
+    {
+      "pattern": "3. Launch both subagents in the same message with `run_in_background: true`:",
+      "replacement": "3. Launch both subagents in the same response as two `subagent_create` calls on the first two model families of the `interrogate reviewers` sheet line, then end your turn so `CaptainReactor` wakes you when both finish:",
+      "rationale": "Nova parallel review dispatch via subagent_create",
+      "files": "^skills/thermos/SKILL\\.md$"
+    },
+    {
+      "pattern": "   - `subagent_type: \"thermo-nuclear-review-subagent\"` for",
+      "replacement": "   - a prompt opening with `Read ${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/skills/poteto-mode/worker.md before anything else.` and `Read ${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/agents/thermo-nuclear-review-subagent.md in full and act as it says.` (plus `skills/thermo-nuclear-review/SKILL.md`) for",
+      "rationale": "Nova persona prompt for thermos",
+      "files": "^skills/thermos/SKILL\\.md$"
+    },
+    {
+      "pattern": "   - `subagent_type: \"thermo-nuclear-code-quality-review-subagent\"` for",
+      "replacement": "   - a prompt opening with `Read ${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/skills/poteto-mode/worker.md before anything else.` and `Read ${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/agents/thermo-nuclear-code-quality-review-subagent.md in full and act as it says.` (plus `skills/thermo-nuclear-code-quality-review/SKILL.md`) for",
+      "rationale": "Nova persona prompt for thermos",
+      "files": "^skills/thermos/SKILL\\.md$"
+    },
+    {
+      "pattern": "1. Spawn `Task` with `subagent_type: \"comment-sicko\"`. Pass the scope.",
+      "replacement": "1. Dispatch one `subagent_create` child whose prompt opens with `Read ${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/skills/poteto-mode/worker.md before anything else.` followed by `Read ${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/agents/comment-sicko.md in full and act as it says.`. Pass the scope and omit `worktree` so it inspects uncommitted edits in the current checkout.",
+      "rationale": "Nova persona dispatch for comment-sicko",
+      "files": "^skills/no-comments/SKILL\\.md$"
+    },
+    {
+      "pattern": "Spawn one Task subagent with `subagent_type: generalPurpose` and `readonly: true` that explores and explains in one pass.",
+      "replacement": "Dispatch one `subagent_create` child (instructed to inspect only and change no file) that explores and explains in one pass. Omit `provider_id`, `model_id`, and `effort` so it runs on the parent thread's model.",
+      "rationale": "Nova read-only research child for how",
+      "files": "^skills/how/SKILL\\.md$"
+    },
+    {
+      "pattern": "If the Task tool rejects a slug, use the default and say so. If it rejects the default, use the closest valid slug of the same family from its error message.",
+      "replacement": "If `subagent_create` rejects an entry, use the default and say so. If it rejects the default, pick another model of the same family from `provider_capabilities`.",
+      "rationale": "Nova subagent_create fallback"
+    },
+    {
+      "pattern": "Read the whole transcript.",
+      "files": "^skills/reflect/SKILL\\.md$",
+      "replacement": "Read this thread's full history with `thread_get` (`thread_id: \"this\"`, `include_messages: true`, `message_limit: 200`) and `thread_read_item` for any truncated items.",
+      "rationale": "Nova thread history reading for reflect"
+    },
+    {
+      "files": "^skills/reflect/SKILL\\.md$",
+      "pattern": "Never edit a skill under `plugins/cache/`. Before approval, show its destination, `.cursor/skills/<skill>/` or `~/.cursor/skills/<skill>/`.",
+      "replacement": "Never edit a skill under `${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/` (it is overwritten on pstack updates). Before approval, show its destination in `.glitched-nova/skills/<skill>/` (project) or `${NOVA_DATA_DIR:-~/.glitched-nova}/skills/<skill>/` (user).",
+      "rationale": "Nova skill overlay paths take precedence over managed pstack pack"
+    },
+    {
+      "pattern": "Spawn each adversary as `generalPurpose`.",
+      "replacement": "Dispatch each adversary via `subagent_create` with no persona override (keeping full tool access so it can run repros in its own worktree).",
+      "rationale": "Nova interrogate adversary dispatch"
+    },
+    {
+      "pattern": "If the Task tool rejects a slug, use the nearest valid slug of the same family or drop the seat, keep at least two runners, and say so.",
+      "files": "^skills/arena/SKILL\\.md$",
+      "replacement": "If `subagent_create` rejects an entry, run that seat on another model of the same family from `provider_capabilities` or drop it, keep at least two runners, and say so.",
+      "rationale": "Nova arena runner fallback"
+    },
+    {
+      "pattern": "If the Task tool rejects a slug, use the nearest valid slug of the same family, then the next such entry, or skip the judge, and say so.",
+      "files": "^skills/arena/SKILL\\.md$",
+      "replacement": "If `subagent_create` rejects an entry, use another model of the same family from `provider_capabilities`, then the next such entry, or skip the judge, and say so.",
+      "rationale": "Nova arena judge fallback"
+    },
+    {
+      "pattern": "spawn one readonly judge from",
+      "files": "^skills/arena/SKILL\\.md$",
+      "replacement": "dispatch one judge via `subagent_create`, instructed to inspect only and change no file, from",
+      "rationale": "Nova read-only judge instruction"
+    },
+    {
+      "pattern": "If you do not know the parent's model, use the first real slug and say that the vendor check did not run.",
+      "files": "^skills/arena/SKILL\\.md$",
+      "replacement": "If `thread_get` (`thread_id: \"this\"`) does not report the parent's model, use the first concrete entry and say that the vendor check did not run.",
+      "rationale": "Nova reports parent provider/model via thread_get"
+    },
+    {
+      "pattern": "For `auto` or `inherit-parent`, omit `model` so the workers run on the parent model.",
+      "replacement": "For `auto` or `inherit-parent`, omit `provider_id`, `model_id`, and `effort` so the workers run on the parent model.",
+      "rationale": "Nova inherit-parent handling"
+    },
+    {
+      "pattern": "Spawn all N workers in one message with `subagent_type: generalPurpose`, `environment: \"cloud\"`, `run_in_background: true`, and the step 3 model, left unset for `auto` or `inherit-parent`. Use `environment: \"local\"` only when the worker needs access to something on the user's computer.",
+      "replacement": "Dispatch all N workers in one response as `subagent_create` calls with the step 3 `provider_id`, `model_id`, and `effort` (omitted for `auto` or `inherit-parent`). Pass `worktree: \"worktree\"` for every worker that writes files, then end your turn so `CaptainReactor` wakes you as workers finish.",
+      "rationale": "Nova parallel worker dispatch via subagent_create"
+    },
+    {
+      "pattern": "When a worker must start from a non-default pushed branch, pass `cloud_base_branch`.",
+      "replacement": "When a worker must start from a non-default branch, pass `base_branch` on `subagent_create` with `worktree: \"worktree\"`.",
+      "rationale": "Nova subagent_create accepts base_branch"
+    },
+    {
+      "pattern": "Give each candidate its own output location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill.",
+      "replacement": "Give each candidate its own output location (pass `worktree: \"worktree\"` on `subagent_create` where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill. Tell each worktree candidate to report `pwd`, `git branch --show-current`, and `git rev-parse HEAD` in its reply.",
+      "rationale": "Nova worktree isolation for arena candidates",
+      "files": "^skills/arena/SKILL\\.md$"
+    },
+    {
+      "pattern": "Transcripts live at `~/.cursor/projects/<slug>/agent-transcripts/<uuid>/<uuid>.jsonl`, where `<slug>` is the workspace path with the leading slash dropped and each \"/\" turned into \"-\" (so `/Users/you/proj` becomes `Users-you-proj`). Every line is one chat message.",
+      "replacement": "Chat history lives in Glitched Nova threads. Use `thread_list` (filtered to the current project) to list threads newest first, `thread_get` (`include_messages: true`) to inspect a thread, and `thread_read_item` to read any truncated item in full.",
+      "rationale": "Nova thread history tools"
+    },
+    {
+      "pattern": "Tell every subagent to order candidates by real modification time (`ls -t`) and never by UUID name,",
+      "replacement": "Tell every subagent to order candidates by update timestamp from `thread_list` and never by thread ID,",
+      "rationale": "Order Nova threads by timestamp"
+    },
+    {
+      "pattern": "each citing the chat UUID.",
+      "replacement": "each citing the thread ID.",
+      "rationale": "Cite Nova thread IDs"
+    },
+    {
+      "pattern": "Spawn one investigator subagent per source, in agent mode because readonly strips MCP access,",
+      "replacement": "Dispatch one investigator `subagent_create` child per source with full tool access (MCP included),",
+      "rationale": "Nova subagents keep MCP access",
+      "files": "^skills/recall/SKILL\\.md$"
+    },
+    {
+      "pattern": "This skill orchestrates three others: an inline mining pass (see step 1), Cursor's built-in `create-skill` (authoring),",
+      "replacement": "This skill orchestrates three others: an inline mining pass (see step 1), Agent Skills authoring (`SKILL.md` with YAML frontmatter),",
+      "rationale": "Remove Cursor built-in create-skill reference"
+    },
+    {
+      "pattern": "Look recursively for `.cursor/skills/**/*-mode/SKILL.md` and `~/.cursor/skills/*-mode/SKILL.md` matching the user's handle. Mode skills can live in a personal category directory (`.cursor/skills/<handle>/`), not only at the top level. If one exists, confirm intent with `AskQuestion`",
+      "replacement": "Look recursively for `*-mode/SKILL.md` in `.glitched-nova/skills/`, `${NOVA_DATA_DIR:-~/.glitched-nova}/skills/`, `.agents/skills/`, and `.claude/skills/` matching the user's handle. If one exists, confirm intent with `clarify_questions`",
+      "rationale": "Nova skill directories and clarify_questions"
+    },
+    {
+      "pattern": "Locate the active workspace's transcripts before fanning out. The system prompt names the workspace's `agent-transcripts/` directory. Use only that path. Don't glob across `~/.cursor/projects/*/`.",
+      "replacement": "Locate this project's threads before fanning out using `thread_list` scoped to the current project. Do not read threads from other projects.",
+      "rationale": "Nova thread scoping for automate-me"
+    },
+    {
+      "pattern": "Each slice mining subagent reads transcripts from the workspace-scoped path the parent provides,",
+      "replacement": "Each slice mining subagent reads its assigned thread IDs with `thread_get` (`include_messages: true`) and `thread_read_item`,",
+      "rationale": "Nova thread reading for automate-me"
+    },
+    {
+      "pattern": "Use the `AskQuestion` tool (structured multi-choice) rather than asking the user to type from scratch.",
+      "replacement": "Use `clarify_questions` (structured multi-choice decision card) rather than asking the user to type from scratch.",
+      "rationale": "Nova clarify_questions replaces AskQuestion"
+    },
+    {
+      "pattern": "Prefer AskQuestion over free text.",
+      "replacement": "Prefer `clarify_questions` over free text.",
+      "rationale": "Nova clarify_questions replaces AskQuestion"
+    },
+    {
+      "pattern": "For a new mode, use `.cursor/skills/<handle>/<handle>-mode/SKILL.md` when the repo has an established personal category for that handle. Otherwise default to `.cursor/skills/<handle>-mode/SKILL.md` in the project (or `~/.cursor/skills/<handle>-mode/` if the user prefers a personal skill).",
+      "replacement": "For a new mode, use `.glitched-nova/skills/<handle>-mode/SKILL.md` in the project (or `${NOVA_DATA_DIR:-~/.glitched-nova}/skills/<handle>-mode/SKILL.md` for a personal skill across projects).",
+      "rationale": "Nova skill overlay directory naming"
+    },
+    {
+      "pattern": "Read this run's transcript under the active workspace's `agent-transcripts/` directory (the system prompt names the path). Don't glob across `~/.cursor/projects/*/`. That reads unrelated private chats.",
+      "replacement": "Read this run's thread via `thread_get` (`thread_id: \"this\"`, `include_messages: true`) and each child thread via `subagent_list` + `thread_get` / `thread_read_item`. Do not read other projects' threads.",
+      "rationale": "Nova thread inspection for show-me-your-work"
+    },
+    {
+      "pattern": "(`.cursor/skills/verify-<app>/`)",
+      "replacement": "(`.glitched-nova/skills/verify-<app>/` or `.agents/skills/verify-<app>/`)",
+      "rationale": "Nova project skill paths"
+    },
+    {
+      "pattern": "`.cursor/skills/verify-<app>/",
+      "replacement": "`.glitched-nova/skills/verify-<app>/",
+      "rationale": "Nova project skill paths"
+    },
+    {
+      "pattern": "(usually `.cursor/skills/verify-*/`)",
+      "replacement": "(usually `.glitched-nova/skills/verify-*/` or `.agents/skills/verify-*/`)",
+      "rationale": "Nova project skill paths"
+    },
+    {
+      "files": "^skills/no-prose/SKILL\\.md$",
+      "pattern": "`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `.cursor/skills/**`, and architecture or spec docs",
+      "replacement": "`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.glitched-nova/skills/**`, `.agents/skills/**`, `.claude/skills/**`, and architecture or spec docs",
+      "rationale": "Nova and multi-provider repo instruction paths"
+    },
+    {
+      "pattern": "2. Pick the wake mechanism using Cursor's `/loop` command (a built-in, not a pstack skill).",
+      "replacement": "2. Pick the wake mechanism using Nova's `automation_create` (scheduled cron) or `wait` (bounded thread/timer wait).",
+      "rationale": "Nova automations and wait replace Cursor /loop",
+      "files": "^skills/poteto-mode/playbooks/"
+    },
+    {
+      "pattern": "Do not park reversible work for the human or use `AskQuestion`.",
+      "replacement": "Do not park reversible work for the human or call `clarify_questions`.",
+      "rationale": "Nova clarify_questions",
+      "files": "^skills/poteto-mode/playbooks/"
+    },
+    {
+      "pattern": "1. Use the **create-skill** skill (Cursor's built-in for authoring SKILL.md files).",
+      "replacement": "1. Author a valid Agent Skills `SKILL.md` file (with lowercase kebab-case directory name, YAML frontmatter `name` and `description`, no symlinks, under `.glitched-nova/skills/<name>/`).",
+      "rationale": "Nova skill overlay authoring contract",
+      "files": "^skills/poteto-mode/playbooks/"
+    },
+    {
+      "files": "^skills/poteto-mode/playbooks/",
+      "pattern": "Each owner is a Cursor cloud agent that builds, opens its PR",
+      "replacement": "Each owner is a `subagent_create` child with `worktree: \"worktree\"` starting from fresh trunk (`base_branch`). Its prompt tells it explicitly that it may dispatch the review subagents its playbooks name (overriding the default leaf rule) and to report progress upward with `message_agent`. It builds, opens its PR",
+      "rationale": "Nova PR owner subagent in Autopilot-full"
+    },
+    {
+      "files": "^skills/poteto-mode/playbooks/",
+      "pattern": "Assume the VM dies.",
+      "replacement": "Assume the owner's thread restarts or terminates.",
+      "rationale": "No Cursor cloud VMs in Nova"
+    },
+    {
+      "files": "^skills/poteto-mode/playbooks/",
+      "pattern": "in the root agent's store (path in the system prompt)",
+      "replacement": "in `${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/state/`",
+      "rationale": "Nova state path under NOVA_DATA_DIR"
+    },
+    {
+      "files": "^skills/poteto-mode/playbooks/",
+      "pattern": "through its control skill (such as `control-ui` or `control-cli` from `cursor-team-kit`) or a named driver",
+      "replacement": "through its project `verify-*` skill, `nova-browser`, or a named CLI driver",
+      "rationale": "Nova verification drivers"
+    },
+    {
+      "files": "^skills/poteto-mode/playbooks/",
+      "pattern": "Fan out independent verifiers at the code-ready SHA per the **swarm** skill.",
+      "replacement": "Fan out independent verifiers at the code-ready SHA per the **swarm** skill, dispatching `subagent_create` children round-robin over the `interrogate reviewers` entries so lanes span model families.",
+      "rationale": "Multi-family verifier lanes on Nova"
+    },
+    {
+      "files": "^skills/poteto-mode/playbooks/",
+      "pattern": "On the operator's go, arm `/loop 1h` to audit until no delegated work is left, because long runs drift and agents stall silently.",
+      "replacement": "On the operator's go, create an hourly audit with `automation_create` (`cron_expr: \"0 * * * *\"`, or use `wait` between ticks) until no delegated work is left, because long runs drift and agents stall silently. Disable it via `automation_update` (`enabled: false`) when the program ends.",
+      "rationale": "Nova automation_create replaces Cursor /loop 1h"
+    },
+    {
+      "files": "^skills/poteto-mode/playbooks/",
+      "pattern": "re-reads this playbook from trunk",
+      "replacement": "re-reads this playbook from disk",
+      "rationale": "Installed pack lives on disk"
+    },
+    {
+      "files": "^skills/poteto-mode/playbooks/",
+      "pattern": "Every loop tick prompt names this file",
+      "replacement": "Every audit automation prompt names this file",
+      "rationale": "Nova automation_create prompt"
+    },
+    {
+      "pattern": "In `check` mode pass `--status-only`.",
+      "replacement": "In `check` mode inspect the PR with `pr_overview`, `pr_checks`, and `pr_comments` (or run the watcher with `--status-only --timeout 120 --max-query-errors 2`).",
+      "rationale": "Use Nova PR tools alongside watch-pr",
+      "files": "^skills/poteto-mode/playbooks/"
+    },
+    {
+      "pattern": "status comes from the mode's watcher at `scripts/watch-pr/watch-pr`.",
+      "files": "^skills/poteto-mode/playbooks/",
+      "replacement": "status comes from `pr_overview`, `pr_checks`, and `pr_comments`, or from the bundled watcher at `${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/skills/poteto-mode/scripts/watch-pr/watch-pr` (run with `--timeout 540` in `drive` mode, or paired with `wait` / `gh` CLI). Report and stop when the head SHA, kind, and reason have not changed for two hours, or after three hours total, or when a required review / branch protection rule needs a human.",
+      "rationale": "Nova PR tools + absolute pack watcher path"
+    },
+    {
+      "pattern": "`scripts/watch-pr/watch-pr --queued-stack` under `/loop` until it reports `COMPLETE` at the ceiling. Pass the run's PR numbers, bottom-to-top, in `--stack-prs`, and pass the same list each time you restart the watcher.",
+      "files": "^skills/poteto-mode/playbooks/",
+      "replacement": "`${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/skills/poteto-mode/scripts/watch-pr/watch-pr --queued-stack --timeout 540` (or `pr_checks` + `gh pr merge`) until it reports `COMPLETE` at the ceiling. Pass the run's PR numbers, bottom-to-top, in `--stack-prs`, and pass the same list each time you restart the watcher. Stop and report after three hours.",
+      "rationale": "Nova watcher invocation for stacked merges"
+    },
+    {
+      "pattern": "run `scripts/worktree-audit.sh",
+      "replacement": "run `${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/skills/poteto-mode/scripts/worktree-audit.sh",
+      "rationale": "Resolve script path from Nova packDir",
+      "files": "^skills/poteto-mode/playbooks/"
+    },
+    {
+      "pattern": "Drive a long or stubborn hunt with Cursor's `/loop` command.",
+      "replacement": "Drive a long or stubborn hunt with `automation_create` or bounded `wait` iterations.",
+      "rationale": "Nova automation_create / wait",
+      "files": "^skills/poteto-mode/playbooks/"
+    },
+    {
+      "pattern": "Read each candidate's local transcript under the active workspace's `agent-transcripts/` directory (the system prompt names this path). Do not glob across `~/.cursor/projects/*/`.",
+      "replacement": "Read each candidate's Nova thread with `thread_get` (`include_messages: true`) and `thread_read_item` by its subagent thread ID. Do not read other projects' threads.",
+      "rationale": "Nova thread reading for eval candidates",
+      "files": "^skills/poteto-mode/playbooks/"
+    },
+    {
+      "pattern": "An agent that only dispatches, polls, or packs results runs on `claude-opus-5-5-medium-fast`.",
+      "files": "^skills/poteto-mode/playbooks/",
+      "replacement": "An agent that only dispatches, polls, or packs results runs on `claude/claude-opus-5-5 effort=medium`.",
+      "rationale": "Nova model sheet syntax"
+    },
+    {
+      "pattern": "A local transcript under the active workspace's `agent-transcripts/` directory (the system prompt names the path. Do not glob across `~/.cursor/projects/*/`, that crosses workspace boundaries and reads private chats from unrelated projects), a cloud-agent URL, or a pushed branch.",
+      "replacement": "A Nova thread in this project (`thread_list`, `thread_get`, `thread_read_item` — do not read other projects' threads), or a pushed branch.",
+      "rationale": "Nova thread inspection for session-pickup",
+      "files": "^skills/poteto-mode/playbooks/"
+    },
+    {
+      "files": "^skills/poteto-mode/playbooks/",
+      "pattern": "One verifier per PR, each a Cursor cloud agent, runs the change the way a user would with the matching control skill (such as `control-ui` or `control-cli` from `cursor-team-kit`), parent against head,",
+      "replacement": "One verifier per PR, each a `subagent_create` child with `worktree: \"worktree\"` at the PR's head commit, runs the change the way a user would with the project's `verify-*` skill or `nova-browser`, parent against head,",
+      "rationale": "Nova verifier subagents in shipping"
+    },
+    {
+      "pattern": "`/loop` per component until the diff is zero.",
+      "replacement": "Repeat per component until the diff is zero.",
+      "rationale": "No Cursor /loop in Nova",
+      "files": "^skills/poteto-mode/playbooks/"
+    },
+    {
+      "pattern": "`.cursor/worktrees/myrepo/x`",
+      "replacement": "`~/.glitched-nova/worktrees/myrepo/x`",
+      "rationale": "Nova worktree directory path",
+      "files": "^skills/poteto-mode/playbooks/"
+    },
+    {
+      "pattern": "Get that set from the user or sidebar and cross-check every candidate.",
+      "replacement": "Get that set from the user and from active Nova threads (`thread_list` with `include_subagents: true`, plus `thread_get` for each thread's worktree path), and cross-check every candidate.",
+      "rationale": "Nova thread list replaces Cursor sidebar",
+      "files": "^skills/poteto-mode/playbooks/"
+    },
+    {
+      "pattern": "never hit the sidebar.",
+      "replacement": "never show in `thread_list`.",
+      "rationale": "No Cursor sidebar in Nova",
+      "files": "^skills/poteto-mode/playbooks/"
+    },
+    {
+      "pattern": "`~/Library/Application Support/Cursor` (`state.vscdb.backup`, and `snapshots/roots/<root>` where a `<root>` named for a folder you opened as a workspace balloons), ",
+      "replacement": "",
+      "rationale": "Cursor app support directory does not apply",
+      "files": "^skills/poteto-mode/playbooks/"
+    },
+    {
+      "regex": "Cursor's built-in `create-skill`(?: skill)?",
+      "replacement": "Agent Skills authoring (`SKILL.md`)",
+      "rationale": "Remove Cursor built-in create-skill reference"
+    },
+    {
+      "pattern": "(the `deslop` skill from the `cursor-team-kit` plugin (`/deslop`))",
+      "replacement": "(the **deslop** skill, `/deslop`)",
+      "rationale": "deslop ships inside nova-pstack"
+    },
+    {
+      "pattern": "`/deslop` from the `cursor-team-kit` plugin",
+      "replacement": "`/deslop`",
+      "rationale": "deslop ships inside nova-pstack"
+    },
+    {
+      "pattern": "`/deslop` from `cursor-team-kit`",
+      "replacement": "`/deslop`",
+      "rationale": "deslop ships inside nova-pstack"
+    },
+    {
+      "pattern": "and give `/loop` that predicate.",
+      "replacement": "and give the automation or loop that predicate.",
+      "rationale": "No Cursor /loop",
+      "files": "^skills/poteto-help/references/prompting\\.md$"
+    },
+    {
+      "pattern": "`~/.cursor/rules/pstack-models.mdc`",
+      "replacement": "the model sheet",
+      "rationale": "Nova model sheet replaces Cursor rule"
+    },
+    {
+      "pattern": "If the rule or that line is missing",
+      "replacement": "If the sheet or that line is missing",
+      "rationale": "Nova model sheet"
+    },
+    {
+      "regex": "the `arena runners` line in the model sheet, by default `(?:claude|gpt|grok|gemini|composer)-[^`]+`(?:(?:,| and|, and) `(?:claude|gpt|grok|gemini|composer)-[^`]+`)*\\.",
+      "files": "^skills/arena/SKILL\\.md$",
+      "replacement": "the `arena runners` line in the model sheet, by default one each on the entries in [Models](#models).",
+      "rationale": "Point to stamped Nova Models section"
+    },
+    {
+      "regex": "the `arena cross-judge pool` line in the model sheet, by default `(?:claude|gpt|grok|gemini|composer)-[^`]+`(?:(?:,| and|, and) `(?:claude|gpt|grok|gemini|composer)-[^`]+`)*\\.",
+      "files": "^skills/arena/SKILL\\.md$",
+      "replacement": "the `arena cross-judge pool` line in the model sheet, by default the entries in [Models](#models), in that order.",
+      "rationale": "Point to stamped Nova Models section"
+    },
+    {
+      "regex": "use `(?:claude|gpt|grok|gemini|composer)-[^`]+`\\.",
+      "replacement": "use the default in [Models](#models).",
+      "rationale": "Point to stamped Nova Models section",
+      "files": "^skills/swarm/SKILL\\.md$"
+    },
+    {
+      "regex": "\\(default `(?:claude|gpt|grok|gemini|composer)-[^`]+`\\)",
+      "replacement": "(default in poteto-mode's [Models](../SKILL.md#models))",
+      "rationale": "Point to stamped Nova Models section",
+      "files": "^skills/poteto-mode/playbooks/"
+    },
+    {
+      "pattern": "Families go by prefix, and the longest match wins: `claude-fable-*`, `claude-*`, and `gemini-*`, after dropping a leading `cursor-`. Any other slug's family is its text before the first hyphen.",
+      "replacement": "A model's family is the first segment of its ID's last `/` part, such as `claude`, `gpt`, or `gemini`, whatever provider serves it, except that Fable (`claude-fable-*`) is its own family.",
+      "rationale": "Nova model family rule"
+    },
+    {
+      "pattern": "omit Task `model`",
+      "replacement": "omit `provider_id`, `model_id`, and `effort`",
+      "rationale": "Nova inherit-parent"
+    },
+    {
+      "pattern": "Task spawn",
+      "replacement": "`subagent_create` call",
+      "rationale": "Nova subagent dispatch"
+    },
+    {
+      "pattern": "`Task`",
+      "replacement": "`subagent_create`",
+      "rationale": "Nova subagent dispatch"
+    },
+    {
+      "pattern": "`run_in_background: true`",
+      "replacement": "`subagent_create` (async with `CaptainReactor` wake)",
+      "rationale": "Nova async subagents"
+    },
+    {
+      "pattern": "create-skill",
+      "replacement": "skill authoring",
+      "rationale": "Remove Cursor built-in create-skill"
+    },
+    {
+      "files": "^skills/poteto-mode/scripts/worktree-audit\\.sh$",
+      "pattern": "# Transcripts dir: ~/.cursor/projects/<slugified-repo-path>/agent-transcripts.\nslug=$(printf '%s' \"$main_wt\" | sed 's#^/##; s#/#-#g')\ntranscripts=\"$HOME/.cursor/projects/$slug/agent-transcripts\"",
+      "replacement": "# Glitched Nova stores chats in threads (checked via thread_list/thread_get),\n# so LAST_CHAT stays empty in this shell helper.\ntranscripts=\"\"",
+      "rationale": "Nova stores chat transcripts in SQLite threads, not Cursor JSONL files"
+    }
+  ],
+  "denylist": [
+    {
+      "token": ".cursor/",
+      "hint": "Cursor config path; use Glitched Nova path (${NOVA_DATA_DIR:-~/.glitched-nova}/... or .glitched-nova/...)"
+    },
+    {
+      "regex": "\\.mdc\\b|alwaysApply",
+      "hint": "Cursor rule file; Nova uses ${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/models.md"
+    },
+    {
+      "regex": "\\bAskQuestion\\b|\\bAskUserQuestion\\b",
+      "hint": "Cursor/Claude question tool; Nova uses clarify_questions"
+    },
+    {
+      "regex": "`Task`|\\bTask (?:(?:tool|subagent|calls?|spawn|schema|response)\\b|`model`)|\\bvia Task\\b",
+      "hint": "Cursor subagent tool; Nova uses subagent_create"
+    },
+    {
+      "token": "subagent_type",
+      "hint": "Cursor agent type; Nova passes persona file pointer in subagent_create prompt"
+    },
+    {
+      "regex": "\\b(?:run|is)_background\\b",
+      "hint": "Cursor background flag; Nova subagent_create is async with CaptainReactor wake"
+    },
+    {
+      "token": "generalPurpose",
+      "hint": "Cursor agent type; omit persona in subagent_create prompt"
+    },
+    {
+      "regex": "readonly(?::| strips|/Ask)|\\bAsk mode\\b",
+      "hint": "Cursor readonly mode; instruct child to inspect only in prompt"
+    },
+    {
+      "regex": "agent-transcripts|the system prompt names",
+      "hint": "Cursor transcripts; read Nova threads with thread_list / thread_get / thread_read_item"
+    },
+    {
+      "regex": "(?:^|[\\s`(])/loop\\b(?! until)",
+      "hint": "Cursor /loop; Nova uses automation_create or wait"
+    },
+    {
+      "regex": "\\bcloud[- ](?:agents?|VMs?|workers?|work|default)\\b|cloud_base_branch|environment: \"|Cursor dashboard",
+      "hint": "Cursor cloud agents; Nova uses subagent_create with worktree: \"worktree\" and base_branch"
+    },
+    {
+      "token": "create-skill",
+      "hint": "Cursor built-in; describe Agent Skills SKILL.md authoring"
+    },
+    {
+      "regex": "control-(?:ui|cli)",
+      "hint": "cursor-team-kit driver; Nova uses nova-browser or project verify-* skill"
+    },
+    {
+      "regex": "cursor-team-kit|Thermos plugin",
+      "hint": "Bundled inside nova-pstack"
+    },
+    {
+      "regex": "(?<![\\w./<>-])pstack/skills/|origin/main:pstack/",
+      "hint": "Upstream repo-relative path; use ${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/pack/skills/"
+    },
+    {
+      "regex": "(?<!/)grok-\\d",
+      "hint": "Cursor model slug; point at Models section"
+    },
+    {
+      "regex": "\\b(?:claude|gpt|gemini|composer)-[0-9a-z.-]*-(?:max|fast|xhigh|high|medium|low|thinking)\\b",
+      "hint": "Cursor model slug with effort suffix; use Nova <provider>/<model> effort=<level>"
+    },
+    {
+      "regex": "\\bCursor\\b|cursor\\.com",
+      "hint": "Cursor product reference; rewrite for Glitched Nova"
+    },
+    {
+      "regex": "Custom Modes?\\b|\\bsidebar\\b|Agents Window|/add-plugin",
+      "hint": "Cursor UI; describe Glitched Nova equivalent"
+    },
+    {
+      "regex": "(?:^|[\\s`(])/goal\\b|\\bmcps/",
+      "hint": "Cursor-only mechanism"
+    },
+    {
+      "regex": "(?:^|[\\s`(])/visualize\\b",
+      "hint": "Cursor canvas command; Nova uses html_render"
+    },
+    {
+      "regex": "\\bProject (?:tracker|store)\\b",
+      "hint": "Cursor Projects; Nova stores state under ${NOVA_DATA_DIR:-~/.glitched-nova}/pstack/state/"
+    },
+    {
+      "regex": "\\bt3-pstack\\b|chhoumann/t3-pstack",
+      "hint": "Leaked T3 port name; use nova-pstack / bigx333/nova-pstack"
+    },
+    {
+      "regex": "\\b(?:delegate_task|orchestrator_capabilities|t3_thread_read|t3_thread_list|t3_thread_send|t3_thread_search|t3_thread_configure|t3_worktree_status|t3_background_wait|watch_pull_request|unwatch_pull_request|schedule_task|delete_scheduled_task|request_secret|preview_snapshot)\\b",
+      "hint": "Leaked T3 tool name; use Glitched Nova MCP tool equivalent"
+    },
+    {
+      "regex": "\\bclaudeAgent/|\\bthought_level=|\\breasoningEffort=",
+      "hint": "Leaked T3 provider/option syntax; Nova uses claude/, codex/, antigravity/ with effort=<level>"
+    }
+  ]
+}
